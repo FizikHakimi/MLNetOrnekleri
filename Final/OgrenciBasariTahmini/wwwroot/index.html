@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Öğrenci Başarı Tahmini</title>
+    <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+    <header class="ust">
+        <div>
+            <h1>Öğrenci Başarı Tahmini</h1>
+            <p>Öğrencinin çalışma alışkanlıklarını gir, ML.NET modeli final notunu tahmin etsin.</p>
+        </div>
+        <p class="model-ozet" id="modelOzet">Model eğitiliyor...</p>
+    </header>
+
+    <main>
+        <div class="ana">
+            <section class="bilgiler" aria-labelledby="bilgilerBaslik">
+                <h2 id="bilgilerBaslik">Öğrenci bilgileri</h2>
+                <div class="ornekler" role="group" aria-label="Hazır örnek öğrenciler">
+                    <span>Hazır örnek:</span>
+                    <button type="button" data-ornek="caliskan">Çalışkan</button>
+                    <button type="button" data-ornek="ortalama">Ortalama</button>
+                    <button type="button" data-ornek="riskli">Riskli</button>
+                </div>
+                <div id="alanlar"></div>
+            </section>
+
+            <section class="kagit" aria-labelledby="kagitBaslik">
+                <h2 id="kagitBaslik">Tahmin sonucu</h2>
+                <div class="not-alani" aria-live="polite">
+                    <div class="final">
+                        <span class="final-etiket">Tahmini final notu</span>
+                        <div class="final-not">
+                            <span id="finalNotu">–</span>
+                            <svg class="daire" viewBox="0 0 220 140" aria-hidden="true">
+                                <path id="daire" d="M40 78 C 30 30, 150 12, 190 52 C 222 84, 170 128, 100 126 C 46 124, 18 98, 44 62 C 60 40, 110 30, 150 34"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="damga" id="damga" hidden></div>
+                </div>
+                <dl class="detay">
+                    <div>
+                        <dt>Dönem ortalaması</dt>
+                        <dd id="ortalama">–</dd>
+                    </div>
+                    <div>
+                        <dt>Harf notu</dt>
+                        <dd id="harfNotu">–</dd>
+                    </div>
+                </dl>
+                <p class="kural">Ortalama, vizenin %40'ı ile finalin %60'ı toplanarak hesaplanır. 50 ve üzeri geçer.</p>
+
+                <h3>Notunu nasıl yükseltirsin?</h3>
+                <ul class="oneriler" id="oneriler"></ul>
+            </section>
+        </div>
+
+        <section class="karar" aria-labelledby="kararBaslik">
+            <h2 id="kararBaslik">Model nasıl karar veriyor?</h2>
+            <div class="karar-izgara">
+                <div>
+                    <h3>Faktörlerin nota etkisi</h3>
+                    <p class="aciklama">Bir faktörün değerleri karıştırıldığında modelin başarısı ne kadar düşüyorsa, o faktör o kadar önemlidir.</p>
+                    <ol class="etkiler" id="etkiler"></ol>
+                </div>
+                <div>
+                    <h3>Algoritma karşılaştırması</h3>
+                    <p class="aciklama">Üç algoritma aynı veriyle eğitildi. R² değeri en yüksek olan tahmin için kullanılıyor.</p>
+                    <table class="algoritmalar">
+                        <thead>
+                            <tr><th scope="col">Algoritma</th><th scope="col">R²</th><th scope="col">Ortalama hata</th></tr>
+                        </thead>
+                        <tbody id="algoritmalar"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="isabet" aria-labelledby="isabetBaslik">
+            <h2 id="isabetBaslik">Tahminler ne kadar isabetli?</h2>
+            <p class="aciklama" id="isabetAciklama"></p>
+            <svg id="grafik" viewBox="0 0 1080 380" role="img" aria-label="Test verisinde gerçek ve tahmin edilen final notları"></svg>
+        </section>
+    </main>
+
+    <footer>
+        ML.NET 5.0 ile hazırlanmıştır. Veri seti eğitim amacıyla oluşturulmuş 2000 öğrenci kaydından oluşur.
+    </footer>
+
+    <script src="uygulama.js"></script>
+</body>
+</html>
